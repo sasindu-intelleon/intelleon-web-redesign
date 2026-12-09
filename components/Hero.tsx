@@ -8,14 +8,20 @@ import SlideThree from "./hero-slides/SlideThree";
 
 export default function Hero() {
   const [currentSlide, setCurrentSlide] = useState(1);
+  const [resetTick, setResetTick] = useState(0);
   const totalSlides = 4;
 
   useEffect(() => {
-    const timer = setInterval(() => {
+    const timer = setTimeout(() => {
       setCurrentSlide((prev) => (prev + 1) % totalSlides);
     }, 6000);
-    return () => clearInterval(timer);
-  }, []);
+    return () => clearTimeout(timer);
+  }, [currentSlide, resetTick]);
+
+  const handleSelectSlide = (idx: number) => {
+    setCurrentSlide(idx);
+    setResetTick((prev) => prev + 1);
+  };
 
   return (
     <section className="flex flex-col justify-center relative pt-0 md:pt-1 overflow-hidden">
@@ -37,7 +43,7 @@ export default function Hero() {
         {[0, 1, 2, 3].map((idx) => (
           <button
             key={idx}
-            onClick={() => setCurrentSlide(idx)}
+            onClick={() => handleSelectSlide(idx)}
             aria-label={`Slide ${idx + 1}`}
             className="p-2 -m-2 focus:outline-none cursor-pointer group flex items-center justify-center"
           >
