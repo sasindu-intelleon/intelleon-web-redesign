@@ -40,7 +40,7 @@ export default function Contact() {
 
   return (
     <section
-      className="pt-8 sm:pt-10 pb-2 sm:pb-4 lg:pb-6 scroll-mt-20 md:scroll-mt-24"
+      className="pt-8 sm:pt-10 scroll-mt-20 md:scroll-mt-24"
       id="contact"
     >
       <div className="mb-10 sm:mb-12">
@@ -192,7 +192,7 @@ export default function Contact() {
       </div>
 
       {/* Responsive Industry-Standard Footer */}
-      <footer className="mt-12 sm:mt-16 lg:mt-20 pt-6 sm:pt-8 border-t border-slate-200 dark:border-zinc-800/80 transition-colors duration-300">
+      <footer className="mt-12 sm:mt-16 lg:mt-20 py-6 sm:py-8 border-t border-slate-200 dark:border-zinc-800/80 transition-colors duration-300">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-5 sm:gap-6">
           {/* Brand & Copyright */}
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-3 text-center sm:text-left order-2 sm:order-1">
