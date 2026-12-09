@@ -13,8 +13,8 @@ const getRouteSection = (pathname: string | null) => {
 export default function Sidebar() {
   const pathname = usePathname();
   const routeSection = getRouteSection(pathname);
-  const [activeSection, setActiveSection] = useState(
-    routeSection ?? "know-intelleon",
+  const [activeSection, setActiveSection] = useState<string | null>(
+    routeSection,
   );
 
   useEffect(() => {
@@ -42,7 +42,7 @@ export default function Sidebar() {
       }
 
       const threshold = 200;
-      let current = sections[0];
+      let current: string | null = null;
 
       for (let i = 0; i < sections.length; i++) {
         const el = document.getElementById(sections[i]);
